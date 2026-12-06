@@ -5,5 +5,8 @@ packages: ./websites.cabal
 
 -- base/containers from haddock-library -> pandoc
 -- time from feed
-allow-newer: aeson, base, containers, ghc-bignum, template-haskell, time
+allow-newer: aeson, base, containers, ghc, ghc-hs-meta, ghc-bignum, template-haskell, time, webdriver
+-- https://github.com/mstksg/nonempty-containers/issues/24
+-- https://gitlab.com/williamyaoh/string-interpolate/-/work_items/40
+constraints: containers==0.8,text==2.1.4
 multi-repl: True
