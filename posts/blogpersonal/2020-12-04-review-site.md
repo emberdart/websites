@@ -10,6 +10,6 @@ Hey folks,
 
 I've been working on making a new review site, and have a first review up now.
 
-[Here's the site](https://madhackerreviews.com) and [Here's the feed](https://madhackerreviews.com/atom.xml)!
+[Here's the site](https://madhackerreviews.com) and [here's the feed](https://madhackerreviews.com/atom.xml)!
 
 Hope you like it.

@@ -19,4 +19,3 @@ Later on during my deepest relationship, I was encouraged to think "perhaps I'm 
 This year, after much consideration, I thought "Ember" would be a nice name to go by, to keep the fire alive inside me, since after reconsidering my identity and name a couple of times, I believe that the identity "trans-fem" fits me better.
 
 I have now revamped my websites and blogs, so if you see anything amiss, please let me know in the comment emailer.
-
