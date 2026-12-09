@@ -28,6 +28,397 @@ common shared-properties
 
   ghcjs-options:      -dedupe
 
+library blogpersonal
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:common-blog ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.BlogPersonal
+    Site.BlogPersonal.Header
+    Site.BlogPersonal.Index
+    Site.BlogPersonal.Page.Blog
+
+library blogtech
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:common-blog ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.BlogTech
+    Site.BlogTech.Header
+    Site.BlogTech.Index
+    Site.BlogTech.Page.Blog
+
+library bloghamradio
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:common-blog ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.BlogHamRadio
+    Site.BlogHamRadio.Header
+    Site.BlogHamRadio.Index
+    Site.BlogHamRadio.Page.Blog
+
+library personal
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.Personal
+    Data.Foldable.Monoid
+    Site.Personal.Data
+    Site.Personal.Header
+    Site.Personal.Index
+    Site.Personal.Page.About
+    Site.Personal.Page.Characters
+    Site.Personal.Page.Contact
+    Site.Personal.Page.Favourites
+    Site.Personal.Page.Health
+    Site.Personal.Page.Intro
+    Site.Personal.Page.Maths
+    Site.Personal.Page.Music
+    Site.Personal.Page.Origami
+    Site.Personal.Social
+
+
+library portfolio
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.Portfolio
+    Site.Portfolio.Header
+    Site.Portfolio.Index
+    Site.Portfolio.Page.Contact
+    Site.Portfolio.Page.FreeSoftware
+    Site.Portfolio.Page.Portfolio
+
+library hamradio
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.HamRadio
+    Site.HamRadio.Header
+    Site.HamRadio.Index
+    Site.HamRadio.Page.Contact
+    Site.HamRadio.Page.HamRadio
+
+library reviews
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:common-blog ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  exposed-modules:
+    Build.Reviews
+    Site.Reviews.Header
+    Site.Reviews.Index
+    Site.Reviews.Page.Reviews
+    Site.Reviews.Suffix
+
 library
   hs-source-dirs:     lib
   ghc-options:
@@ -71,19 +462,47 @@ library
     , text                    ^>=2.1.2
     , time                    ^>=1.16
     , webdriver               ^>=0.15
+    , websites:common ^>=1
+    , websites:common-blog ^>=1
+    , websites:data-types ^>=1
+    , websites:bloghamradio ^>=1
+    , websites:blogpersonal ^>=1
+    , websites:blogtech ^>=1
+    , websites:hamradio ^>=1
+    , websites:personal ^>=1
+    , websites:portfolio ^>=1
+    , websites:reviews ^>=1
 
   -- , dotenv               ^>=0.12
-  other-modules:
-    Build.BlogPersonal
-    Build.BlogTech
-    Build.BlogHamRadio
-    Build.Blogs
-    Build.Personal
-    Build.Portfolio
-    Build.HamRadio
-    Build.Reviews
-    Build.Normal
-    Build.Sitemap
+
+  exposed-modules:
+    Build
+    Data.Env
+
+library exceptions
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , base                    ^>=4.22
+    , bytestring              ^>=0.12.2
+    , lens                    ^>=5.3.3
+    , network-uri             ^>=2.6.4.2
+    , nonempty-wrapper-text   ^>=0.1
+    
+  -- , dotenv               ^>=0.12
+
+  exposed-modules:
     Control.Exception.AtomException
     Control.Exception.Atom.CantGenerateFeedException
     Control.Exception.Atom.MissingAtomURIException
@@ -92,23 +511,99 @@ library
     Control.Exception.BlogPost.InvalidDateException
     Control.Exception.BlogPost.MissingPostIdException
     Control.Exception.BlogPost.ParseFileException
-    Data.Foldable.Monoid
-    Data.Time.Utils
-    Site.BlogPersonal.Header
-    Site.BlogPersonal.Index
-    Site.BlogPersonal.Page.Blog
-    Site.BlogTech.Header
-    Site.BlogTech.Index
-    Site.BlogTech.Page.Blog
-    Site.BlogHamRadio.Header
-    Site.BlogHamRadio.Index
-    Site.BlogHamRadio.Page.Blog
-    Site.Common.Audio
-    Site.Common.Blog.Comment
-    Site.Common.Blog.Feed
-    Site.Common.Blog.Link
-    Site.Common.Blog.Post
+
+library data-types
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , email-validate          ^>=2.3.2.21
+    , lens                    ^>=5.3.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+
+  exposed-modules:
+    Data.Env.Types
     Site.Common.Blog.Types
+
+library common
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:common-blog ^>=1
+    , websites:data-types ^>=1
+
+  -- , dotenv               ^>=0.12
+  other-modules:
+    Site.Common.Icon
+    Build.Sitemap
+
+  exposed-modules:
+    Build.Normal
+    Data.Env.Types
+    Site.Common.Audio
     Site.Common.Bootstrap
     Site.Common.Card
     Site.Common.Contact
@@ -116,45 +611,72 @@ library
     Site.Common.GitHub
     Site.Common.Head
     Site.Common.Header
-    Site.Common.Icon
     Site.Common.Link
     Site.Common.Page
     Site.Common.Redirect
     Site.Common.Shortcuts
     Site.Common.Social
     Site.Common.Utils
-    Site.Personal.Data
-    Site.Personal.Header
-    Site.Personal.Index
-    Site.Personal.Page.About
-    Site.Personal.Page.Characters
-    Site.Personal.Page.Contact
-    Site.Personal.Page.Favourites
-    Site.Personal.Page.Health
-    Site.Personal.Page.Intro
-    Site.Personal.Page.Maths
-    Site.Personal.Page.Music
-    Site.Personal.Page.Origami
-    Site.Personal.Social
-    Site.Portfolio.Header
-    Site.Portfolio.Index
-    Site.Portfolio.Page.Contact
-    Site.Portfolio.Page.FreeSoftware
-    Site.Portfolio.Page.Portfolio
-    Site.HamRadio.Header
-    Site.HamRadio.Index
-    Site.HamRadio.Page.Contact
-    Site.HamRadio.Page.HamRadio
-    Site.Reviews.Header
-    Site.Reviews.Index
-    Site.Reviews.Page.Reviews
-    Site.Reviews.Suffix
     Make
 
+library common-blog
+  hs-source-dirs:     lib
+  ghc-options:
+    -O3 -Werror -Wall -Weverything -Wno-unsafe -Wno-missing-import-lists
+    -Wno-missing-export-lists -Wno-implicit-prelude
+    -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures
+    -Wno-missing-poly-kind-signatures -Wno-missing-local-signatures
+    -Wno-all-missed-specialisations -Wno-missed-specialisations
+    -Wno-missing-role-annotations -Wno-unrecognised-warning-flags
+    -Werror -haddock
+
+  ghcjs-options:      -dedupe
+  default-language:   GHC2024
+  default-extensions: UnicodeSyntax
+  build-depends:
+    , aeson                   ^>=2.3.1
+    , base                    ^>=4.22
+    , blaze-html              ^>=0.9.2
+    , blaze-markup            ^>=0.8.3
+    , bytestring              ^>=0.12.2
+    , Cabal                   ^>=3.18.1
+    -- https://github.com/mstksg/nonempty-containers/issues/24
+    , containers              ^>=0.8
+    , directory               ^>=1.3.9
+    , email-validate          ^>=2.3.2.21
+    , extra                   ^>=1.8
+    , feed                    ^>=1.3.2.1
+    , filepath                ^>=1.5.4
+    , frontmatter             ^>=0.1.0.2
+    , lens                    ^>=5.3.3
+    , monad-logger            ^>=0.3
+    , mtl                     ^>=2.3.1
+    , network-uri             ^>=2.6.4.2
+    , nonempty-containers     ^>=0.4
+    , nonempty-wrapper        ^>=0.1
+    , nonempty-wrapper-aeson  ^>=0.1
+    , nonempty-wrapper-text   ^>=0.1
+    , pandoc                  ^>=3.14
+    , req                     ^>=3.13.4
+    , sitemap-gen             ^>=0.1
+    , text                    ^>=2.1.2
+    , time                    ^>=1.16
+    , webdriver               ^>=0.15
+    , websites:data-types ^>=1
+    , websites:exceptions ^>=1
+
+  -- , dotenv               ^>=0.12
+  other-modules:
+    Data.Time.Utils
+    Site.Common.Icon
+    Build.Sitemap
+
   exposed-modules:
-    Build
-    Data.Env
-    Data.Env.Types
+    Build.Blogs
+    Site.Common.Blog.Comment
+    Site.Common.Blog.Feed
+    Site.Common.Blog.Link
+    Site.Common.Blog.Post
 
 executable build
   import:             shared-properties
