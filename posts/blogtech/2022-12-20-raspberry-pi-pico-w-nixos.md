@@ -6,7 +6,7 @@ aliases: [ "/2022/12/raspberry-pi-pico-w-nixos" ]
 tags: [raspberry, pi, pico, w, nixos]
 ---
 
-If you're following [my GitHub](https://github.com/danwdart), you'll know I've got a new testing project for the Raspberry Pi Pico (W).
+If you're following [my GitHub](https://github.com/emberdart), you'll know I've got a new testing project for the Raspberry Pi Pico (W).
 
 Here's the `shell.nix` file again:
 
@@ -29,10 +29,8 @@ runCommand "pico" {
       python311
     ];
 } ""
-
 ```
 
 Putting this in the root of a directory allows one to compile Pico (W) projects, avoiding polluting the global environment.
 
 Huzzah!
-

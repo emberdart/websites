@@ -10,6 +10,6 @@ Double huzzah!
 
 This website has now been successfully built with GHC 9.4!
 
-Fewer bug reports and overrides to support it, but you can always check the website sources: https://github.com/danwdart/websites.git
+Fewer bug reports and overrides to support it, but you can always check the website sources: https://github.com/emberdart/websites.git
 
 Very good job to you, Haskell and GHC maintainers!
