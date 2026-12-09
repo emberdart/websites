@@ -9,8 +9,8 @@ import Control.Monad.Reader
 import Data.Env.Types
 import Data.Foldable
 import Data.NonEmpty          qualified as NE
-import Html.Common.GitHub
-import Html.Portfolio.Index
+import Site.Common.GitHub
+import Site.Portfolio.Index
 import Network.HTTP.Req
 
 build ∷ forall m. (MonadReader Website m, MonadIO m) ⇒ m ()

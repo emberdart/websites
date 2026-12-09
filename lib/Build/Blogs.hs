@@ -33,11 +33,11 @@ import Data.Text.IO                  qualified as TIO
 import Data.Time.Clock
 import Data.Traversable
 import GHC.Stack
-import Html.Common.Blog.Feed
-import Html.Common.Blog.Link
-import Html.Common.Blog.Post
-import Html.Common.Blog.Types        qualified as BlogTypes
-import Html.Common.Redirect
+import Site.Common.Blog.Feed
+import Site.Common.Blog.Link
+import Site.Common.Blog.Post
+import Site.Common.Blog.Types        qualified as BlogTypes
+import Site.Common.Redirect
 import Make
 import Network.URI
 import Network.URI.Lens

@@ -23,9 +23,9 @@ import Data.Text.IO                  qualified as TIO
 import Distribution.Simple.Utils
 import Distribution.Verbosity
 -- import GHC.Stack
-import Html.Common.Blog.Post
-import Html.Common.Blog.Types
-import Html.Common.Redirect
+import Site.Common.Blog.Post
+import Site.Common.Blog.Types
+import Site.Common.Redirect
 import System.Directory              (createDirectoryIfMissing, doesFileExist, getDirectoryContents)
 import System.FilePath               (dropFileName, (</>))
 -- import System.PathZ

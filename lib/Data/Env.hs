@@ -16,7 +16,7 @@ import Build.Reviews           qualified as Reviews
 import Control.Lens
 import Data.Env.Types
 import Data.NonEmpty             qualified as NE
-import Html.Reviews.Suffix
+import Site.Reviews.Suffix
 import Network.URI.Static
 import Text.Email.QuasiQuotation qualified as QE
 

@@ -18,7 +18,7 @@ import Data.Set               (Set)
 -- import Data.Set.NonEmpty     (NESet)
 import Data.Text.NonEmpty              (NonEmptyText)
 import Data.Time.Clock
-import Html.Common.Blog.Types qualified as BlogTypes
+import Site.Common.Blog.Types qualified as BlogTypes
 import Network.URI
 import Text.Blaze.Html5       (Html)
 import Text.Email.Parser
