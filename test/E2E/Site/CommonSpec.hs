@@ -206,23 +206,26 @@ testSecureLink (src, target', rel') = describe (show src) $ do
     it "has rel noreferrer" $ -- implies noopener
         rel' `shouldBe` Just "noreferrer"
 
+acceptableStatusCodes :: [Int]
+acceptableStatusCodes = [
+    200,
+    429
+    ]
+
 defaultRetries :: Int
 defaultRetries = 3
 
 defaultBackoffRetries :: Int
 defaultBackoffRetries = 5
 
+backoffExponent :: Int
+backoffExponent = 2
+
 defaultRetrySeconds :: Int
 defaultRetrySeconds = 1 
 
 defaultBackoffRetrySeconds :: Int
 defaultBackoffRetrySeconds = 3
-
-acceptableStatusCodes :: [Int]
-acceptableStatusCodes = [
-    200,
-    429
-    ]
 
 retryStatuses :: [Int]
 retryStatuses = [
@@ -262,7 +265,7 @@ getStatuses doDelay manager retries backoffRetries retrySeconds backoffRetrySeco
         printf "Should retry %s slower. Trying again in %d seconds... (%d backoff retries left)\n" (show url') (backoffRetrySeconds :: Int) backoffRetries
         threadDelay (backoffRetrySeconds * 1_000_000)
         -- falloff
-        getStatuses doDelay manager retries (backoffRetries - 1) retrySeconds (backoffRetrySeconds * 2) url'
+        getStatuses doDelay manager retries (backoffRetries - 1) retrySeconds (backoffRetrySeconds * backoffExponent) url'
     else
         pure (url', statusCode')
 
@@ -437,7 +440,7 @@ wdSessionForConfig configName website = do
                 pure $ relativeTo <$> uri' <*> Just (website ^. baseUrl)
             pure (catMaybes hrefs)
 
-        liftIO . TIO.putStrLn $ "Found " <> T.show (length internalLinks) <> " urls."
+        liftIO . TIO.putStrLn $ "Found " <> T.show (length internalLinks) <> " internal links."
 
         externalLinks <- do
             liftIO . TIO.putStrLn $ "Finding external links"
@@ -452,7 +455,7 @@ wdSessionForConfig configName website = do
                 pure (uri', target', rel')
             pure $ mapMaybe (\(ma, mb, mc) -> case ma of Just a -> Just (a, mb, mc); Nothing -> Nothing) hrefs
 
-        liftIO . TIO.putStrLn $ "Found " <> T.show (length externalLinks) <> " urls."
+        liftIO . TIO.putStrLn $ "Found " <> T.show (length externalLinks) <> " external links."
 
         internalImages <- do
             elements' <- findElems (ByCSS "img[src^='/']")
@@ -528,9 +531,6 @@ wdSessionForConfig configName website = do
                 pure $ parseURI =<< fmap T.unpack href'
 
         liftIO . TIO.putStrLn $ "Found " <> T.show (length externalReferences) <> " external meta links."
-        
-
-        liftIO . TIO.putStrLn $ "Found " <> T.show (length externalImages) <> " images."
 
         liftIO . TIO.putStrLn $ "Creating a manager"
 
