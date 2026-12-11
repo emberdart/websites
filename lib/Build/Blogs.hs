@@ -33,6 +33,7 @@ import Data.Text.IO                  qualified as TIO
 import Data.Time.Clock
 import Data.Traversable
 import GHC.Stack
+import Host
 import Site.Common.Blog.Feed
 import Site.Common.Blog.Link
 import Site.Common.Blog.Post
@@ -40,7 +41,6 @@ import Site.Common.Blog.Types        qualified as BlogTypes
 import Site.Common.Redirect
 import Make
 import Network.URI
-import Network.URI.Lens
 import System.Directory
 import System.FilePath
 import Text.Blaze.Html.Renderer.Utf8 (renderHtml)
@@ -198,7 +198,7 @@ build page page404 = do
 
     liftIO . BS.writeFile fullTagFilename . BS.toStrict . renderHtml $ pageTag
 
-    saveScreenshotIfNotExistsForOEmbed (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) tagUri') (siteDir </> "img/tag/" <> sTag <> "/embed.png") -- relTagUri already starts with /
+    withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (relTagUri `relativeTo` (ws' ^. baseUrl)) (siteDir </> "img/tag/" <> sTag <> "/embed.png") -- relTagUri already starts with /
     
     -- TODO redirect here
     for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
@@ -241,7 +241,7 @@ build page page404 = do
       let filename = "post" <> alias </> "index.html"
       let fullFilename = siteDir </> filename
       let dirname = dropFileName fullFilename
-      let aliasSuffix = fromJust . parseRelativeReference $ "post/" <> alias
+      let aliasSuffix = fromJust . parseRelativeReference $ "post" <> alias
       let aliasUrl = aliasSuffix `relativeTo` baseUrl'
       let postTitle = BlogTypes.title . BlogTypes.metadata $ post
       let postTitlePrefix = postTitle <> NE.trustedNonEmpty ": "
@@ -271,7 +271,7 @@ build page page404 = do
         page (makeLinks (Just . BlogTypes.postId $ post) (NE.trustedNonEmpty "/#") (NE.trustedNonEmpty "All Posts") sortedPosts) (makeTags Nothing tags) renderedPost
       liftIO . BS.writeFile fullFilename . BS.toStrict . renderHtml $ pageBlogPost
 
-      saveScreenshotIfNotExistsForOEmbed (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) aliasUrl) (siteDir </> "img" </> dropFileName filename </> "embed.png")
+      withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (aliasSuffix `relativeTo` (ws' ^. baseUrl)) (siteDir </> "img" </> dropFileName filename </> "embed.png")
 
       for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
         let redirectFilename = ".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> filename
@@ -316,4 +316,4 @@ build page page404 = do
       "User-agent: *\nAllow: /\nSitemap: " <> BS.pack (show sitemapUrl') <> "\nContent-Signal: ai-train=no, search=yes, ai-input=no"
     
   make (page (makeLinks Nothing (NE.trustedNonEmpty "#") (NE.trustedNonEmpty "All Posts") sortedPosts) (makeTags Nothing tags) renderedPosts) page404
-  saveScreenshotIfNotExistsForOEmbed (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) (ws ^. pageUrl)) (siteDir </> "img" </> "embed.png")
+  withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (ws' ^. pageUrl) (siteDir </> "img" </> "embed.png")

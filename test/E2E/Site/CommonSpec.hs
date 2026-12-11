@@ -14,7 +14,6 @@ import Control.Lens
 import Control.Monad
 import Control.Monad.IO.Class
 import Control.Monad.Logger
-import Control.Monad.Random
 -- import Control.Monad.Reader
 -- import Data.Aeson
 import Data.Env                  as Env
@@ -29,18 +28,16 @@ import Data.Text                 (Text)
 import Data.Text                 qualified as T
 import Data.Text.IO              qualified as TIO
 import Data.Traversable
+import Debug.Trace
 import GHC.Exts (groupWith)
 import GHC.Generics (Generic)
 -- import GHC.Stack
+import Host
 import Network.HTTP.Client
 import Network.HTTP.Client.TLS
 import Network.HTTP.Types.Status
 import Network.URI
-import Network.URI.Lens
 import Network.URI.Static
-import Network.Wai.Application.Static
-import Network.Wai.Handler.Warp
-import Network.Wai.Middleware.RequestLogger
 import Prelude                   hiding (filter)
 -- import System.Environment
 -- import System.Process
@@ -53,7 +50,6 @@ import Test.WebDriver
 -- import Test.WebDriver.Monad
 -- import Test.WebDriverWrapper
 import Witherable
-import System.Directory
 import Test.WebDriver.Capabilities
 import Test.WebDriver.WD
 import Text.Printf
@@ -154,7 +150,7 @@ setWindowSize (w, h) = setWindowRect $ Rect 0 0 (fromIntegral w) (fromIntegral h
 
 -- in terms of safeTry / try?
 ioDef ∷ a → IO a → IO a
-ioDef d io = either (\(SomeException _) -> d) id <$> try io
+ioDef d io = either (\(SomeException e) -> traceShow e d) id <$> try io
 
 testForLink ∷ (Word, Word) ->Element -> WD ()
 testForLink (width, height) linkToClick = do
@@ -390,35 +386,20 @@ testHasAltAndTitle (url, altText, title') = describe (show url) $ do
         title' `shouldNotBe` Just ""
 
 wdSessionForConfig :: HasCallStack => Text -> Website -> WD ()
-wdSessionForConfig configName website = do
+wdSessionForConfig configName origWebsite = withHost origWebsite $ \website -> do
     liftIO . TIO.putStrLn $ "Opening page"
-
-    port <- randomRIO (1024 :: Int, 49152 :: Int)
-
-    pwd <- liftIO getCurrentDirectory
-
-    liftIO . TIO.putStrLn $ "Serving application at " <> (T.pack pwd <> "/.sites/" <> website ^. slug . to NE.getNonEmpty) <> " on port " <> T.show port
-
-    liftIO . putStrLn $ pwd <> "/.sites/" <> website ^. slug . to NE.getNonEmpty . to T.unpack
-
-    server <- liftIO . forkIO . run port . logStdoutDev . staticApp . defaultFileServerSettings $ pwd <> "/.sites/" <> website ^. slug . to NE.getNonEmpty . to T.unpack
-
-    liftIO . TIO.putStrLn $ "Application running on port " <> T.show port
-
+    
     -- liftIO $ threadDelay 60_000_000
     
     -- TODO host here under a http://thing.localhost
     setPageLoadTimeout 30000
 
-    -- let url = website ^. baseUrl . to show . to T.pack . to (T.replace "https://" "https://dev.")
-
-    let url = set uriSchemeLens "http:" $
-            over (uriAuthorityLens . mapped . uriRegNameLens) (const $ "localhost:" <> show port) (website ^. baseUrl)
-
-    liftIO . TIO.putStrLn $ "Opening page " <> T.show url <> " and waiting for it to load..."
+    let url = website ^. baseUrl . to show
+    
+    liftIO . TIO.putStrLn $ "Opening page " <> T.pack url <> " and waiting for it to load..."
 
     -- Open the dev only pages
-    openPage $ show url
+    openPage url
 
     liftIO . TIO.putStrLn $ "Opened page"
 
@@ -476,7 +457,7 @@ wdSessionForConfig configName website = do
                 -- let uri' = flip relativeTo (website ^. baseUrl) <$> ref'
                 -- liftIO . TIO.putStrLn $ "Absoluted img src is " <> T.show uri'
                 let uri' = parseRelativeReference . T.unpack =<< src'
-                pure (relativeTo <$> uri' <*> (Just (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) (website ^. baseUrl))), alt', title')
+                pure (relativeTo <$> uri' <*> (Just (website ^. baseUrl)), alt', title')
             pure $ mapMaybe (\(ma, mb, mc) -> case ma of Just a -> Just (a, mb, mc); Nothing -> Nothing) imgs
 
         liftIO . TIO.putStrLn $ "Found " <> T.show (length internalImages) <> " internal images."
@@ -503,7 +484,7 @@ wdSessionForConfig configName website = do
                 content' <- element' `attr` "content"
                 -- liftIO . TIO.putStrLn $ "********* Internal reference content is " <> T.show content'
                 let uri' = parseRelativeReference =<< fmap T.unpack content'
-                pure $ relativeTo <$> uri' <*> Just (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) (website ^. baseUrl))
+                pure $ relativeTo <$> uri' <*> Just (website ^. baseUrl)
                 
         liftIO . TIO.putStrLn $ "Found " <> T.show (length internalReferences) <> " internal references."
 
@@ -523,7 +504,7 @@ wdSessionForConfig configName website = do
                 href' <- element' `attr` "href"
                 -- liftIO . TIO.putStrLn $ "********* Internal meta link href is " <> T.show href'
                 let uri' = parseRelativeReference =<< fmap T.unpack href'
-                pure $ relativeTo <$> uri' <*> Just (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) (website ^. baseUrl))
+                pure $ relativeTo <$> uri' <*> Just (website ^. baseUrl)
                 
         liftIO . TIO.putStrLn $ "Found " <> T.show (length internalReferences) <> " internal meta links."
 
@@ -587,10 +568,6 @@ wdSessionForConfig configName website = do
             describe "has no altless or titleless internal images" $ traverse_ testHasAltAndTitle internalImages
             describe "has no broken external images" $ traverse_ testNotBroken externalImageStatuses
             describe "has no altless or titleless external images" $ traverse_ testHasAltAndTitle externalImages
-    
-    liftIO . TIO.putStrLn $ "Killing application on port " <> T.show port
-    liftIO $ killThread server
-    liftIO . TIO.putStrLn $ "Killed application on port " <> T.show port
         
 
 spec ∷ HasCallStack => Spec

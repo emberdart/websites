@@ -12,8 +12,8 @@ import Data.Foldable
 import Data.NonEmpty          qualified as NE
 import Data.Text              qualified as T
 -- import GHC.Stack
+import Host
 import Make
-import Network.URI.Lens
 import System.FilePath
 import Text.Blaze.Html5       as H hiding (main)
 import Web.Sitemap.Gen
@@ -40,5 +40,5 @@ build page page404 = do
     liftIO . BS.writeFile (siteDir </> "robots.txt") $ "User-agent: *\nAllow: /\nSitemap: " <> BS.pack (show sitemapUrl') <> "\nContent-Signal: ai-train=no, search=yes, ai-input=no"
     make page page404
     -- could probably be a modify or whatever
-    saveScreenshotIfNotExistsForOEmbed (over (uriAuthorityLens . mapped . uriRegNameLens) ("dev." <>) (ws ^. pageUrl)) (siteDir </> "img" </> "embed.png")
+    withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (ws' ^. pageUrl) (siteDir </> "img" </> "embed.png")
     
