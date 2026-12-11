@@ -34,7 +34,6 @@ import Text.Pandoc.Highlighting
 import Text.Pandoc.Options
 import Text.Pandoc.Readers.Markdown
 import Text.Pandoc.Writers.HTML
--- import Text.Blaze.Html.Renderer.Utf8 (renderHtml)
 
 parseFile ∷ FilePath → ByteString → Either ParseFileException ParseResult
 parseFile filename' contents' = case parseYamlFrontmatter contents' of
