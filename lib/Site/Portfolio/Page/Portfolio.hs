@@ -53,7 +53,7 @@ pagePortfolio = do
             card "img/mobilefun.png" "Mobile Fun" "Web shop for phones and accessories" "https://mobilefun.co.uk"
             -- gamingzap now redirects to mobilefun
             card "img/gamingzap.png" "Gamingzap" "Web shop for gaming devices and accessories" "https://www.mobilefun.co.uk/"
-            card "img/gearzap.png" "Gearzap" "Web shop for cases and accessories" "https://gearzap.com"
+            cardDefunct "Gearzap" "Web shop for cases and accessories"
             card "img/rattray.png" "Rattray Mosaics" "Portfolio and personal website of local mosaic artist" "https://rattraymosaics.co.uk"
             cardDefunct "Shepton Mallet Digital Arts Festival" "Local festival site"
             cardDefunct "Somerset School of Oriental Healing Arts" "Qi Gong and Tai Chi"
