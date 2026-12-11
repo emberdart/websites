@@ -18,7 +18,6 @@ jobs:
         path: |
           ~/.cache/cabal
           ~/.local/state/cabal/store/
-          ~/.
           dist-newstyle
           /nix/store
         key: ${{ runner.os }}-
@@ -34,13 +33,13 @@ jobs:
     #   with:
     #     name: emberdart
     #     authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-    - name: Build
+    - name: Build the website builder
       run: |
         nix-shell shell.nix --run "cabal new-build"
-    - name: Run
-      run: |
-        nix-shell shell.nix --run "cabal run"
-    # - name: Test
+    # - name: Build the websites
+    #   run: |
+    #     nix-shell shell.nix --run "cabal run"
+    # - name: Test the results of the built websites
     #   run: |
     #     nix-shell shell.nix --run "cabal test"
     # - name: Push to Cachix
