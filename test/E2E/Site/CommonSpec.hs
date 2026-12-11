@@ -12,6 +12,7 @@ import Control.Lens
 import Control.Monad
 import Control.Monad.IO.Class
 import Control.Monad.Logger
+import Control.Monad.Random
 -- import Control.Monad.Reader
 -- import Data.Aeson
 import Data.Env                  as Env
@@ -26,6 +27,7 @@ import Data.Text                 (Text)
 import Data.Text                 qualified as T
 import Data.Text.IO              qualified as TIO
 import Data.Traversable
+import GHC.Exts (groupWith)
 -- import GHC.Stack
 import Network.HTTP.Client
 import Network.HTTP.Client.TLS
@@ -203,6 +205,9 @@ testSecureLink (src, target', rel') = describe (show src) $ do
 defaultRetries :: Int
 defaultRetries = 3
 
+defaultRetrySeconds :: Int
+defaultRetrySeconds = 1
+
 retryStatuses :: [Int]
 retryStatuses = [
     0,
@@ -214,20 +219,25 @@ retryStatuses = [
     504
     ]
 
-getStatuses ∷ Manager → Int ->URI →  IO (URI, Int)
-getStatuses manager retries url' = ioDef (url', 0) $ do
+getStatuses ∷ Bool -> Manager → Int -> Int -> URI →  IO (URI, Int)
+getStatuses doDelay manager retries retrySeconds url' = ioDef (url', 0) $ do
+    when doDelay $ do
+        delay <- randomRIO (1, 3)
+        printf "Delaying %d seconds to ensure we don't spam %s...\n" delay (show url')
+        threadDelay (delay * 1_000_000)
     request <- requestFromURI url'
     let req' = request {
         requestHeaders = [
-            ("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0")
+            ("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0")
         ]
     }
     response <- httpLbs req' manager
     let statusCode' = statusCode . responseStatus $ response
     if statusCode' `elem` retryStatuses && retries > 0 then do
-        printf "Should retry. Trying again in %d... (try %d)" (5 :: Int) retries
-        threadDelay 5_000_000
-        getStatuses manager (retries - 1) url'
+        printf "Should retry %s. Trying again in %d seconds... (%d tries left)\n" (show url') (retrySeconds :: Int) retries
+        threadDelay (retrySeconds * 1_000_000)
+        -- falloff
+        getStatuses doDelay manager (retries - 1) (retrySeconds * 2) url'
     else
         pure (url', statusCode')
 
@@ -484,35 +494,36 @@ wdSessionForConfig configName website = do
 
         liftIO . TIO.putStrLn $ "Getting internal link statuses"
 
-        internalLinkStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub internalLinks)
+        internalLinkStatuses <- liftIO $ mapConcurrently (getStatuses False manager defaultRetries defaultRetrySeconds) (L.nub internalLinks)
 
         liftIO . TIO.putStrLn $ "Getting external link statuses"
 
-        externalLinkStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub ((\(uri', _, _) -> uri') <$> externalLinks))
+        -- TODO the other way around!
+        externalLinkStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub ((\(uri', _, _) -> uri') <$> externalLinks)))
 
         liftIO . TIO.putStrLn $ "Getting internal image statuses"
 
-        internalImageStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub (fmap (\(uri', _, _) -> uri') internalImages))
+        internalImageStatuses <- liftIO $ mapConcurrently (getStatuses False manager defaultRetries defaultRetrySeconds) (L.nub (fmap (\(uri', _, _) -> uri') internalImages))
 
         liftIO . TIO.putStrLn $ "Getting external image statuses"
 
-        externalImageStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub (fmap (\(uri', _, _) -> uri') externalImages))
+        externalImageStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub (fmap (\(uri', _, _) -> uri') externalImages)))
 
         liftIO . TIO.putStrLn $ "Getting internal reference statuses"
 
-        internalReferenceStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub internalReferences)
+        internalReferenceStatuses <- liftIO $ mapConcurrently (getStatuses False manager defaultRetries defaultRetrySeconds) (L.nub internalReferences)
 
         liftIO . TIO.putStrLn $ "Getting external reference statuses"
 
-        externalReferenceStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub externalReferences)
+        externalReferenceStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub externalReferences))
 
         liftIO . TIO.putStrLn $ "Getting internal meta link statuses"
 
-        internalMetaLinkStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub internalMetaLinks)
+        internalMetaLinkStatuses <- liftIO $ mapConcurrently (getStatuses False manager defaultRetries defaultRetrySeconds) (L.nub internalMetaLinks)
 
         liftIO . TIO.putStrLn $ "Getting external meta link statuses"
 
-        externalMetaLinkStatuses <- liftIO $ mapConcurrently (getStatuses manager defaultRetries) (L.nub externalMetaLinks)
+        externalMetaLinkStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub externalMetaLinks))
 
         liftIO . TIO.putStrLn $ "Performing tests"
 
