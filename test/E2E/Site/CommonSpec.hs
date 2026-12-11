@@ -542,7 +542,6 @@ wdSessionForConfig configName website = do
 
         liftIO . TIO.putStrLn $ "Getting external link statuses"
 
-        -- TODO the other way around!
         externalLinkStatuses <- liftIO $ mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultBackoffRetries defaultRetrySeconds defaultBackoffRetrySeconds)) (groupWith uriAuthority (L.nub ((\(uri', _, _) -> uri') <$> externalLinks)))
 
         liftIO . TIO.putStrLn $ "Getting internal image statuses"
