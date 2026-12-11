@@ -219,6 +219,11 @@ retryStatuses = [
     504
     ]
 
+-- 1. Categorise
+-- 2. Traverse each category
+-- 3. Recombine results
+
+
 getStatuses ∷ Bool -> Manager → Int -> Int -> URI →  IO (URI, Int)
 getStatuses doDelay manager retries retrySeconds url' = ioDef (url', 0) $ do
     when doDelay $ do
@@ -499,7 +504,7 @@ wdSessionForConfig configName website = do
         liftIO . TIO.putStrLn $ "Getting external link statuses"
 
         -- TODO the other way around!
-        externalLinkStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub ((\(uri', _, _) -> uri') <$> externalLinks)))
+        externalLinkStatuses <- liftIO $ mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds)) (groupWith uriAuthority (L.nub ((\(uri', _, _) -> uri') <$> externalLinks)))
 
         liftIO . TIO.putStrLn $ "Getting internal image statuses"
 
@@ -507,7 +512,7 @@ wdSessionForConfig configName website = do
 
         liftIO . TIO.putStrLn $ "Getting external image statuses"
 
-        externalImageStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub (fmap (\(uri', _, _) -> uri') externalImages)))
+        externalImageStatuses <- liftIO $ mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds)) (groupWith uriAuthority (L.nub (fmap (\(uri', _, _) -> uri') externalImages)))
 
         liftIO . TIO.putStrLn $ "Getting internal reference statuses"
 
@@ -515,7 +520,7 @@ wdSessionForConfig configName website = do
 
         liftIO . TIO.putStrLn $ "Getting external reference statuses"
 
-        externalReferenceStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub externalReferences))
+        externalReferenceStatuses <- liftIO $ mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds)) (groupWith uriAuthority (L.nub externalReferences))
 
         liftIO . TIO.putStrLn $ "Getting internal meta link statuses"
 
@@ -523,7 +528,7 @@ wdSessionForConfig configName website = do
 
         liftIO . TIO.putStrLn $ "Getting external meta link statuses"
 
-        externalMetaLinkStatuses <- liftIO $ (mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds))) (groupWith uriAuthority (L.nub externalMetaLinks))
+        externalMetaLinkStatuses <- liftIO $ mconcat <$> mapConcurrently (traverse (getStatuses True manager defaultRetries defaultRetrySeconds)) (groupWith uriAuthority (L.nub externalMetaLinks))
 
         liftIO . TIO.putStrLn $ "Performing tests"
 
