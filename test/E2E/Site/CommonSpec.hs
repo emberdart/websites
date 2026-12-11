@@ -35,6 +35,9 @@ import Network.HTTP.Types.Status
 import Network.URI
 import Network.URI.Lens
 import Network.URI.Static
+import Network.Wai.Application.Static
+import Network.Wai.Handler.Warp
+import Network.Wai.Middleware.RequestLogger
 import Prelude                   hiding (filter)
 -- import System.Environment
 -- import System.Process
@@ -47,6 +50,7 @@ import Test.WebDriver
 -- import Test.WebDriver.Monad
 -- import Test.WebDriverWrapper
 import Witherable
+import System.Directory
 import Test.WebDriver.Capabilities
 import Test.WebDriver.WD
 import Text.Printf
@@ -365,14 +369,33 @@ testHasAltAndTitle (url, altText, title') = describe (show url) $ do
 wdSessionForConfig :: HasCallStack => Text -> Website -> WD ()
 wdSessionForConfig configName website = do
     liftIO . TIO.putStrLn $ "Opening page"
+
+    port <- randomRIO (1024 :: Int, 49152 :: Int)
+
+    pwd <- liftIO getCurrentDirectory
+
+    liftIO . TIO.putStrLn $ "Serving application at " <> (T.pack pwd <> "/.sites/" <> website ^. slug . to NE.getNonEmpty) <> " on port " <> T.show port
+
+    liftIO . putStrLn $ pwd <> "/.sites/" <> website ^. slug . to NE.getNonEmpty . to T.unpack
+
+    server <- liftIO . forkIO . run port . logStdoutDev . staticApp . defaultFileServerSettings $ pwd <> "/.sites/" <> website ^. slug . to NE.getNonEmpty . to T.unpack
+
+    liftIO . TIO.putStrLn $ "Application running on port " <> T.show port
+
+    -- liftIO $ threadDelay 60_000_000
+    
+    -- TODO host here under a http://thing.localhost
     setPageLoadTimeout 30000
 
-    let url = website ^. baseUrl . to show . to T.pack . to (T.replace "https://" "https://dev.")
+    -- let url = website ^. baseUrl . to show . to T.pack . to (T.replace "https://" "https://dev.")
 
-    liftIO . TIO.putStrLn $ "Opening page " <> url <> " and waiting for it to load..."
+    let url = set uriSchemeLens "http:" $
+            over (uriAuthorityLens . mapped . uriRegNameLens) (const $ "localhost:" <> show port) (website ^. baseUrl)
+
+    liftIO . TIO.putStrLn $ "Opening page " <> T.show url <> " and waiting for it to load..."
 
     -- Open the dev only pages
-    openPage $ T.unpack url
+    openPage $ show url
 
     liftIO . TIO.putStrLn $ "Opened page"
 
@@ -545,6 +568,10 @@ wdSessionForConfig configName website = do
             describe "has no altless or titleless internal images" $ traverse_ testHasAltAndTitle internalImages
             describe "has no broken external images" $ traverse_ testNotBroken externalImageStatuses
             describe "has no altless or titleless external images" $ traverse_ testHasAltAndTitle externalImages
+    
+    liftIO . TIO.putStrLn $ "Killing application on port " <> T.show port
+    liftIO $ killThread server
+    liftIO . TIO.putStrLn $ "Killed application on port " <> T.show port
         
 
 spec ∷ HasCallStack => Spec
