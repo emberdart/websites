@@ -37,7 +37,7 @@ mkShell rec {
         cabal update >/dev/null
         set -euo pipefail
         ${lib.concatStringsSep "\n" (builtins.map ({name, exe ? name, ver, flags ? ""}:
-            "[[ -f $HOME/.local/bin/${exe} ]] || cabal install ${name}-${ver} --overwrite-policy=always ${flags} >&2"
+            "[[ -f $HOME/.local/bin/${exe} ]] || echo cabal install ${name}-${ver} --overwrite-policy=always ${flags} >&2"
         ) cabalPkgs)} 
         export PATH="$HOME/.local/bin:$PATH"
         # gen-hie > hie.yaml
