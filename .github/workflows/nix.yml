@@ -21,7 +21,7 @@ jobs:
           ~/.
           dist-newstyle
           /nix/store
-        key: ${{ runner.os }}- }}
+        key: ${{ runner.os }}-
     - name: Install Nix
       uses: cachix/install-nix-action@v32
       with:
