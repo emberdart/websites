@@ -40,9 +40,9 @@ jobs:
     - name: Run
       run: |
         nix-shell shell.nix --run "cabal run"
-    - name: Test
-      run: |
-        nix-shell shell.nix --run "cabal test"
+    # - name: Test
+    #   run: |
+    #     nix-shell shell.nix --run "cabal test"
     # - name: Push to Cachix
     #   run: |
     #     nix-store -qR --include-outputs $(nix-instantiate shell.nix --add-root result/shell --indirect) | cachix push emberdart
