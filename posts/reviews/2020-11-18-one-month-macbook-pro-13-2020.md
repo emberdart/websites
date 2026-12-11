@@ -3,8 +3,8 @@ title: "One Month with Apple's MacBook Pro 13 2020: A Hacker's Standpoint"
 date: 2020-11-18T23:29:00Z
 draft: false
 aliases: [ "/2020/11/one-month-macbook-pro-13-2020" ]
-featuredImage: https://support.apple.com/library/APPLE/APPLECARE_ALLGEOS/SP818/sp818-mbp13touch-space-select-202005.png
-tags: [macbook, pro, review]
+featuredImage: "https://madhackerreviews.com/img/mbp.png"
+tags: [macbook, pro, "13 inch", "2020", review]
 scores :
     -
         - Hackability
