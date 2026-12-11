@@ -239,11 +239,6 @@ backoffRetryStatuses = [
     -- 429 -- forget it for now
     ]
 
--- 1. Categorise
--- 2. Traverse each category
--- 3. Recombine results
-
-
 getStatuses ∷ Bool -> Manager → Int -> Int -> Int -> Int -> URI →  IO (URI, Int)
 getStatuses doDelay manager retries backoffRetries retrySeconds backoffRetrySeconds url' = ioDef (url', 0) $ do
     -- when doDelay $ do
