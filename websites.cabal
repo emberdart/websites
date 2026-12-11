@@ -58,6 +58,7 @@ library
     , filepath                ^>=1.5.4
     , frontmatter             ^>=0.1.0.2
     , lens                    ^>=5.3.3
+    , MonadRandom             ^>=0.6.2.1
     , monad-logger            ^>=0.3
     , mtl                     ^>=2.3.1
     , network-uri             ^>=2.6.4.2
@@ -70,6 +71,9 @@ library
     , sitemap-gen             ^>=0.1
     , text                    ^>=2.1.2
     , time                    ^>=1.16
+    , wai-app-static          ^>=3.2.1
+    , wai-extra               ^>=3.1.18
+    , warp                    ^>=3.4.22
     , webdriver               ^>=0.15
 
   -- , dotenv               ^>=0.12
@@ -155,6 +159,7 @@ library
     Build
     Data.Env
     Data.Env.Types
+    Host
 
 executable build
   import:             shared-properties
@@ -182,20 +187,15 @@ test-suite websites-test
     -- , aeson              ^>=2.3.1
     , async              ^>=2.2.5
     , base               ^>=4.22
-    , directory          ^>=1.3.11
     , hspec              ^>=2.11.15
     , http-client        ^>=0.7.18
     , http-client-tls    ^>=0.4
     , http-types         ^>=0.12.4
     , lens               ^>=5.3.3
     , monad-logger       ^>=0.3
-    , MonadRandom        ^>=0.6.2.1
     , network-uri        ^>=2.6.4.2
     , nonempty-wrapper   ^>=0.1
     , text               ^>=2.1.2
-    , wai-app-static     ^>=3.2.1
-    , wai-extra          ^>=3.1.18
-    , warp               ^>=3.4.22
     , webdriver          ^>=0.15
     , websites           ^>=1
     , witherable         ^>=0.5
