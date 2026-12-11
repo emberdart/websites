@@ -34,7 +34,7 @@ mkShell rec {
         zlib.dev
             ];
     shellHook = ''
-        # cabal update >/dev/null
+        cabal update >/dev/null
         set -euo pipefail
         ${lib.concatStringsSep "\n" (builtins.map ({name, exe ? name, ver, flags ? ""}:
             "[[ -f $HOME/.local/bin/${exe} ]] || cabal install ${name}-${ver} --overwrite-policy=always ${flags} >&2"
