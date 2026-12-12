@@ -18,7 +18,7 @@ jobs:
         path: |
           ~/.cache/cabal
           ~/.local/state/cabal/store/
-          dist-newstyle
+      # dist-newstyle
         key: ${{ runner.os }}-
     - name: Install Nix
       uses: cachix/install-nix-action@v32
