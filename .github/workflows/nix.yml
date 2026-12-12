@@ -11,6 +11,7 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v3
+    - name: 
     - name: Cache cabal artifacts
       id: cache-cabal
       uses: actions/cache@v6
@@ -19,7 +20,6 @@ jobs:
           ~/.cache/cabal
           ~/.local/state/cabal/store/
           dist-newstyle
-          /nix/store
         key: ${{ runner.os }}-
     - name: Install Nix
       uses: cachix/install-nix-action@v32
