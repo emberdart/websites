@@ -11,7 +11,6 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v3
-    - name: 
     - name: Cache cabal artifacts
       id: cache-cabal
       uses: actions/cache@v6
