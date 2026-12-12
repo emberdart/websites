@@ -4,9 +4,11 @@
 
 module Make where
 
-import Control.Exception
+-- import Control.Exception hiding (bracket)
 import Control.Monad
+import Control.Monad.Catch
 import Control.Monad.Error.Class
+import Control.Monad.IO.Unlift
 import Control.Monad.Logger
 import Control.Monad.Reader
 import Control.Lens
@@ -39,8 +41,41 @@ import Network.URI
 mkdirp :: MonadIO m => FilePath -> m ()
 mkdirp dir = liftIO $ createDirectoryIfMissing True dir
 
-saveScreenshotIfNotExistsForOEmbed :: MonadIO m => URI -> FilePath -> m ()
-saveScreenshotIfNotExistsForOEmbed uri toFile = do
+-- wdToGenericMonad :: MonadIO m => Session -> WD result -> m result
+-- wdToGenericMonad session action = liftIO . runStdoutLoggingT . runWD session $ action
+-- 
+-- saveScreenshotForOEmbed :: MonadIO m => Session -> URI -> FilePath -> m ()
+-- saveScreenshotForOEmbed session uri toFile = do
+--   ssExists <- liftIO . doesFileExist $ toFile
+--   unless ssExists $ do
+--     mkdirp (dropFileName toFile)
+--     liftIO . putStrLn $ "Saving " <> show uri <> " to " <> toFile
+--     wdToGenericMonad session $ do
+--         openPage (show uri)
+--         setWindowRect $ Rect 0 0 1200 630
+--         saveScreenshot toFile
+
+-- bah humbug
+-- withWD :: forall (m :: Type -> Type) (result :: Type). (MonadUnliftIO m, MonadIO m) => (Session -> m result) -> m result
+-- withWD action = liftIO . bracket mkEmptyWebDriverContext (runStdoutLoggingT . teardownWebDriverContext) $ \ctx -> do
+--     session <- runStdoutLoggingT $ startSession ctx (DriverConfigGeckodriver {
+--       driverConfigGeckodriver = "geckodriver",
+--       driverConfigGeckodriverFlags = [],
+--       driverConfigGeckodriverExtraEnv = Nothing,
+--       driverConfigFirefox = "firefox",
+--       driverConfigLogDir = Nothing
+--     }) (defaultCaps {
+--         _capabilitiesMozFirefoxOptions = Just $ defaultFirefoxOptions {
+--             _firefoxOptionsArgs = Just [ "--headless" ]
+--         }
+--     }) "Firefox"
+--     -- we can't 
+--     res <- _ (action session :: m result) :: IO result
+--     runStdoutLoggingT $ closeSession ctx session :: IO ()
+--     (pure res :: IO result)
+
+saveScreenshotForOEmbed :: MonadIO m => URI -> FilePath -> m ()
+saveScreenshotForOEmbed uri toFile = do
   ssExists <- liftIO . doesFileExist $ toFile
   unless ssExists $ do
     mkdirp (dropFileName toFile)
@@ -76,10 +111,10 @@ make page page404 = do
       installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) ("static" </> path') (".sites" </> path')
       for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
         liftIO . putStrLn $ "Redirection creating in " <> ".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug)
-        -- let redirectDirname = ".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug)
+        -- let redirectDirname = ".sites" </> (T.unpack . NE.gdtNonEmpty $ redirectSlug)
         installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) ("static" </> (T.unpack . NE.getNonEmpty $ redirectSlug)) (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug))
-        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "index.html") . renderHtml $ pageRedir
-        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "404.html") . renderHtml $ pageRedir
+        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "index.html") $ renderHtml $ pageRedir
+        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "404.html") $ renderHtml $ pageRedir
       BSL.writeFile (".sites" </> path' </> "index.html") $ renderHtml page'
       BSL.writeFile (".sites" </> path' </> "404.html") $ renderHtml page404'
       TIO.putStrLn $ NE.getNonEmpty slug' <> " compiled."

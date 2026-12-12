@@ -6,7 +6,8 @@ module Site.Common.Blog.Feed where
 import Control.Lens
 -- import Control.Monad (when)
 import Control.Monad.Reader
-import Data.ByteString.Char8         as BS
+import Data.ByteString.Char8         qualified as BS
+import Data.ByteString.Char8         (ByteString)
 import Data.Env.Types                as Env
 import Data.List.NonEmpty            (NonEmpty)
 import Data.List.NonEmpty            qualified as LNE
@@ -53,7 +54,7 @@ toEntry domain (BlogPost _ BlogMetadata { aliases = aliases', title = title', da
     , Atom.entryLinks = [
         Atom.nullLink (TE.decodeUtf8Lenient domain <> "/post" <> T.pack (LNE.head aliases'))
         ]
-    , Atom.entryContent = Just (Atom.HTMLContent . TE.decodeUtf8 . BS.toStrict . renderHtml $ html')
+    , Atom.entryContent = Just (Atom.HTMLContent . TE.decodeUtf8Lenient . BS.toStrict . renderHtml $ html')
     }
 
 dateUpdated ∷ NonEmpty BlogPost → Text

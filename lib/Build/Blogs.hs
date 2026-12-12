@@ -63,8 +63,7 @@ groupByMany postToTags posts = MNE.unsafeFromMap $
     posts
 
 build ∷ (HasCallStack, MonadReader Website m, MonadError AtomException m, MonadIO m) ⇒ (Html → Html → Html → m Html) → m Html → m ()
-build page page404 = do
-  ws <- ask
+build page page404 = ask >>= \origWS -> withHost origWS $ \ws -> do
   baseUrl' <- view baseUrl
   title' <- view Env.title
   slug' <- view slug
@@ -89,34 +88,6 @@ build page page404 = do
   -- Also find commonalities between tags
   let _tagsGroupedByPost :: NonEmpty (NonEmpty BlogTypes.BlogTag) = fmap (BlogTypes.tags . BlogTypes.metadata) sortedPosts
 
-  -- For implication, add every tag in the sub list to a new map where it adds one each time it sees everything
-  -- much like frequency, but for frequency "per" tag shared
-  -- then throw away the hardly shared ones!
-
-  -- let implicator :: NEMap BlogTypes.BlogTag (NEMap BlogTypes.BlogTag Int) = MNE.unsafeFromMap . foldr' (
-  --         \tag map' -> M.insertWith (\new old -> M.insertWith (\))
-  --       ) M.empty
-
-  -- let freqsOf :: NonEmpty BlogTypes.BlogTag -> NEMap BlogTypes.BlogTag Int = MNE.unsafeFromMap . foldr' (
-  --         \tag map' -> M.insertWith (+) tag 1 map'
-  --       ) M.empty
--- 
-  -- -- Find the frequency of each tag so we can link it in, and sort by frequency, then implication.
-  -- let frequency :: MNE.NEMap BlogTypes.BlogTag Int = freqsOf $ join tagsGroupedByPost
--- 
-  -- let freqsSorted :: [(BlogTypes.BlogTag, Int)] = LNE.filter ((> 1) . snd) . LNE.reverse . LNE.sortOn snd $ MNE.toList frequency
-
-  -- liftIO $ print freqsSorted
-
-  -- Highest freqs
-
-
-
-  -- go through each post and add a tag for each other tag. If there are more than one tag for another tag this means something.
-  -- Probably means implication if x<y, equality if x = y, reverse implication if x>y.
-
-  -- let _commonalities :: MNE.NEMap BlogTypes.BlogTag (MNE.NEMap BlogTypes.BlogTag Int) = undefined
-  
   -- pretty sus of this
   tagUrlDates <- MNE.elems <$> MNE.traverseWithKey (\tag posts -> do
     -- Okay LNE.filter does not have this guarantee - anything else?
@@ -155,7 +126,7 @@ build page page404 = do
 
     liftIO . BS.writeFile fullTagFilename . BS.toStrict . renderHtml $ pageTag
 
-    withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (relTagUri `relativeTo` (ws' ^. baseUrl)) (siteDir </> "img/tag/" <> sTag <> "/embed.png") -- relTagUri already starts with /
+    saveScreenshotForOEmbed (relTagUri `relativeTo` (ws ^. baseUrl)) (siteDir </> "img/tag/" <> sTag <> "/embed.png") -- relTagUri already starts with /
     
     -- TODO redirect here
     for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
@@ -228,7 +199,7 @@ build page page404 = do
         page (makeLinks (Just . BlogTypes.postId $ post) (NE.trustedNonEmpty "/#") (NE.trustedNonEmpty "All Posts") sortedPosts) (makeTags Nothing tags) renderedPost
       liftIO . BS.writeFile fullFilename . BS.toStrict . renderHtml $ pageBlogPost
 
-      withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (aliasSuffix `relativeTo` (ws' ^. baseUrl)) (siteDir </> "img" </> dropFileName filename </> "embed.png")
+      saveScreenshotForOEmbed (aliasSuffix `relativeTo` (ws ^. baseUrl)) (siteDir </> "img" </> dropFileName filename </> "embed.png")
 
       for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
         let redirectFilename = ".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> filename
@@ -273,4 +244,4 @@ build page page404 = do
       "User-agent: *\nAllow: /\nSitemap: " <> BS.pack (show sitemapUrl') <> "\nContent-Signal: ai-train=no, search=yes, ai-input=no"
     
   make (page (makeLinks Nothing (NE.trustedNonEmpty "#") (NE.trustedNonEmpty "All Posts") sortedPosts) (makeTags Nothing tags) renderedPosts) page404
-  withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (ws' ^. pageUrl) (siteDir </> "img" </> "embed.png")
+  saveScreenshotForOEmbed (ws ^. pageUrl) (siteDir </> "img" </> "embed.png")

@@ -19,13 +19,12 @@ import Text.Blaze.Html5       as H hiding (main)
 import Web.Sitemap.Gen
 
 build ∷ (MonadReader Website m, MonadIO m) ⇒ m Html → m Html → m ()
-build page page404 = do
+build page page404 = ask >>= \origWS -> withHost origWS $ \ws -> do
     slug' <- view slug
     let slugDirname = T.unpack (NE.getNonEmpty slug')
     let siteDir = ".sites" </> slugDirname
     sitemapUrl' <- view sitemapUrl
     sitemap' <- sitemap
-    ws <- ask
     liftIO . BS.writeFile (siteDir </> "sitemap.xml") $ renderSitemap sitemap'
 
     for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
@@ -40,5 +39,5 @@ build page page404 = do
     liftIO . BS.writeFile (siteDir </> "robots.txt") $ "User-agent: *\nAllow: /\nSitemap: " <> BS.pack (show sitemapUrl') <> "\nContent-Signal: ai-train=no, search=yes, ai-input=no"
     make page page404
     -- could probably be a modify or whatever
-    withHost ws $ \ws' -> saveScreenshotIfNotExistsForOEmbed (ws' ^. pageUrl) (siteDir </> "img" </> "embed.png")
+    saveScreenshotForOEmbed (ws ^. pageUrl) (siteDir </> "img" </> "embed.png")
     
