@@ -4,11 +4,9 @@
 
 module Make where
 
--- import Control.Exception hiding (bracket)
+import Control.Exception
 import Control.Monad
-import Control.Monad.Catch
 import Control.Monad.Error.Class
-import Control.Monad.IO.Unlift
 import Control.Monad.Logger
 import Control.Monad.Reader
 import Control.Lens
