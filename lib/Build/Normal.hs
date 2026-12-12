@@ -20,6 +20,7 @@ import Web.Sitemap.Gen
 
 build ∷ (MonadReader Website m, MonadIO m) ⇒ m Html → m Html → m ()
 build page page404 = ask >>= \origWS -> withHost origWS $ \ws -> do
+    prepare
     slug' <- view slug
     let slugDirname = T.unpack (NE.getNonEmpty slug')
     let siteDir = ".sites" </> slugDirname

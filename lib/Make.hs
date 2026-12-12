@@ -47,7 +47,7 @@ mkdirp dir = liftIO $ createDirectoryIfMissing True dir
 --   ssExists <- liftIO . doesFileExist $ toFile
 --   unless ssExists $ do
 --     mkdirp (dropFileName toFile)
---     liftIO . putStrLn $ "Saving " <> show uri <> " to " <> toFile
+--     liftIO . putStrLn $ "Screenshotting " <> show uri <> " and saving to " <> toFile
 --     wdToGenericMonad session $ do
 --         openPage (show uri)
 --         setWindowRect $ Rect 0 0 1200 630
@@ -77,8 +77,8 @@ saveScreenshotForOEmbed uri toFile = do
   ssExists <- liftIO . doesFileExist $ toFile
   unless ssExists $ do
     mkdirp (dropFileName toFile)
-    liftIO . putStrLn $ "Saving " <> show uri <> " to " <> toFile
-    liftIO . bracket mkEmptyWebDriverContext (runStdoutLoggingT . teardownWebDriverContext) $ \ctx -> runStdoutLoggingT $ do
+    liftIO . putStrLn $ "Screenshotting " <> show uri <> "and saving to " <> toFile
+    liftIO . bracket mkEmptyWebDriverContext (runFileLoggingT "/dev/null" . teardownWebDriverContext) $ \ctx -> runFileLoggingT "/dev/null" $ do
       session <- startSession ctx (DriverConfigGeckodriver {
         driverConfigGeckodriver = "geckodriver",
         driverConfigGeckodriverFlags = [],
@@ -96,6 +96,17 @@ saveScreenshotForOEmbed uri toFile = do
         saveScreenshot toFile
       closeSession ctx session
 
+prepare ∷ (MonadReader Website m, MonadIO m) => m ()
+prepare = do
+  ws <- ask
+  let slug' = ws ^. slug
+  let path' = T.unpack (NE.getNonEmpty slug')
+  liftIO $ do
+    putStrLn $ "Copying the common and static files..."
+    installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) "static/common" (".sites" </> path')
+    installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) ("static" </> path') (".sites" </> path')
+
+
 make ∷ (MonadReader Website m, MonadIO m) => m Html → m Html → m ()
 make page page404 = do
     ws <- ask
@@ -105,8 +116,6 @@ make page page404 = do
     page404' <- page404
     pageRedir <- pageRedirect "/"
     liftIO $ do
-      installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) "static/common" (".sites" </> path')
-      installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) ("static" </> path') (".sites" </> path')
       for_ (ws ^. redirectSlugs) $ \redirectSlug -> do
         liftIO . putStrLn $ "Redirection creating in " <> ".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug)
         -- let redirectDirname = ".sites" </> (T.unpack . NE.gdtNonEmpty $ redirectSlug)

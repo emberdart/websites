@@ -64,6 +64,7 @@ groupByMany postToTags posts = MNE.unsafeFromMap $
 
 build ∷ (HasCallStack, MonadReader Website m, MonadError AtomException m, MonadIO m) ⇒ (Html → Html → Html → m Html) → m Html → m ()
 build page page404 = ask >>= \origWS -> withHost origWS $ \ws -> do
+  prepare
   baseUrl' <- view baseUrl
   title' <- view Env.title
   slug' <- view slug
