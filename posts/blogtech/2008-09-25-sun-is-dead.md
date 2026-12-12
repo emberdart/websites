@@ -3,7 +3,7 @@ title: 'Sun is dead?'
 date: 2008-09-25T15:49:00.000+01:00
 draft: false
 aliases: [ "/2008/09/sun-is-dead" ]
-tags: [bsd. competition, sun, jim, market, linux, share, kernel, solaris, unix, zemlin]
+tags: [bsd, competition, sun, jim, market, linux, share, kernel, solaris, unix, zemlin]
 ---
 
 Sun Microsystems have recently suffered a downfall. According to Linux Foundation's Jim Zemlin, there is no room in tomorrow's market for Solaris. I, however, think different.
