@@ -62,49 +62,6 @@ groupByMany postToTags posts = MNE.unsafeFromMap $
     M.empty
     posts
 
-{- Make a graph of connectivity.
-  e.g. [[a, b, c, d], [b, c, e, g], [a, c, e]] ->
-      {
-        a: { b: 1, c: 2, d: 1, e: 1 },
-        b: { a: 1, c: 2, d: 1, e: 1, g: 1 },
-        c: { a: 2, b: 2, d: 1, e: 2, g: 1 },
-        d: { a: 1, b: 1, c: 1 },
-        e: { a: 1, b: 1, c: 2, g: 1},
-        g: { b: 1, c: 1, e: 1 }
-      }
-  then you rabot (filter) for x>1
-      {
-        a: { c: 2 },
-        b: { c: 2 },
-        c: { a: 2, b: 2, e: 2 },
-        e: { c: 2 },
-      }
-  Then you can see clearly that since everything = 2, a, b and e are pretty obvious subsets of c!
--}
-
-{-
-filterGraph :: (v -> Bool) -> M.Map k (M.Map k v) -> M.Map k (M.Map k v)
-filterGraph pred map = undefined
-
--- Doesn't necessarily lead to any commonalities so we can't return NEMap
-filterNEGraph :: (v -> Bool) -> MNE.NEMap k (MNE.NEMap k v) -> M.Map k (M.Map a v)
-filterNEGraph pred map = undefined
-
-connectivity :: Foldable t => t (t a) -> M.Map a (M.Map a Int)
-connectivity xss = undefined
-
-connectivityNE :: Foldable t => t (t a) -> MNE.NEMap a (MNE.NEMap a Int)
-connectivityNE xss = MNE.unsafeFromMap $ foldr' (
-    \tagsForOnePost mapSoFar -> 
-      -- Now for each of the tags, we must add it to the map if it's not there as empty...
-      -- and also add all the tags used in this post to the set under each.
-      undefined {-}
-      foldr' (
-          \tag setSoFar -> undefined
-      )-}
-  ) M.empty xss
--}
-
 build ∷ (HasCallStack, MonadReader Website m, MonadError AtomException m, MonadIO m) ⇒ (Html → Html → Html → m Html) → m Html → m ()
 build page page404 = do
   ws <- ask
