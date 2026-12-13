@@ -102,7 +102,7 @@ prepare = do
   let slug' = ws ^. slug
   let path' = T.unpack (NE.getNonEmpty slug')
   liftIO $ do
-    putStrLn $ "Copying the common and static files..."
+    putStrLn "Copying the common and static files..."
     installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) "static/common" (".sites" </> path')
     installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) ("static" </> path') (".sites" </> path')
 
@@ -120,8 +120,8 @@ make page page404 = do
         liftIO . putStrLn $ "Redirection creating in " <> ".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug)
         -- let redirectDirname = ".sites" </> (T.unpack . NE.gdtNonEmpty $ redirectSlug)
         installDirectoryContents (mkVerbosity defaultVerbosityHandles silent) ("static" </> (T.unpack . NE.getNonEmpty $ redirectSlug)) (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug))
-        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "index.html") $ renderHtml $ pageRedir
-        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "404.html") $ renderHtml $ pageRedir
+        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "index.html") . renderHtml $ pageRedir
+        BSL.writeFile (".sites" </> (T.unpack . NE.getNonEmpty $ redirectSlug) </> "404.html") . renderHtml $ pageRedir
       BSL.writeFile (".sites" </> path' </> "index.html") $ renderHtml page'
       BSL.writeFile (".sites" </> path' </> "404.html") $ renderHtml page404'
       TIO.putStrLn $ NE.getNonEmpty slug' <> " compiled."
