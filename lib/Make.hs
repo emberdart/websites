@@ -77,7 +77,7 @@ saveScreenshotForOEmbed uri toFile = do
   ssExists <- liftIO . doesFileExist $ toFile
   unless ssExists $ do
     mkdirp (dropFileName toFile)
-    liftIO . putStrLn $ "Screenshotting " <> show uri <> "and saving to " <> toFile
+    liftIO . putStrLn $ "Screenshotting " <> show uri <> " and saving to " <> toFile
     liftIO . bracket mkEmptyWebDriverContext (runFileLoggingT "/dev/null" . teardownWebDriverContext) $ \ctx -> runFileLoggingT "/dev/null" $ do
       session <- startSession ctx (DriverConfigGeckodriver {
         driverConfigGeckodriver = "geckodriver",
