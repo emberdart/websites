@@ -1,14 +1,14 @@
 ---
-title: 'FT modes are kind of impersonal, yet ubiquitous'
+title: 'JT/FT modes are kind of impersonal, yet ubiquitous'
 date: 2026-12-13T00:07:03Z
 draft: false
-aliases: [ "/2026/12/ft-modes-are-kind-of-impersonal-yet-ubiquitous" ]
-tags: [ft, ft8, ft4, jt65, digimodes]
+aliases: [ "/2026/12/jt-ft-modes-are-kind-of-impersonal-yet-ubiquitous" ]
+tags: [ft, ft8, ft4, jt65, jt9, wspr, digimodes]
 ---
 
 _Hello! This post is two years coming!_
 
-It feels to me that digital modes can be sort of impersonal, yet they are often all I hear on whichever bands are accessible at the time.
+It feels to me that some digital modes such as JT/FT can be sort of impersonal, yet they are often all I hear on whichever bands are accessible at the time.
 
 If you haven't heard of FT8 or FT4, they are short term (15 seconds in the case of FT8, 7.5 in the case of FT4) constant-length message modes and there still others that started the trend off, such as JT65 or JT9, which go over a few minutes.
 
