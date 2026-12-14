@@ -42,7 +42,7 @@ References
 
 [4] [https://www.freebsd.org/](https://www.freebsd.org/)
 
-[5] [https://www.pcbsd.org/](https://www.pcbsd.org/)
+[5] [https://web.archive.org/web/20150527111410/http://www.pcbsd.org/](https://web.archive.org/web/20150527111410/http://www.pcbsd.org/) (edit: archived)
 
 [6] [https://openbsd.org/](https://openbsd.org/)
 
