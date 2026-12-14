@@ -67,7 +67,7 @@ library
     , nonempty-wrapper-aeson  ^>=0.1
     , nonempty-wrapper-text   ^>=0.1
     , pandoc                  ^>=3.14
-    , req                     ^>=3.13.4
+    , req                     ^>=4.0.1
     , sitemap-gen             ^>=0.1
     , text                    ^>=2.1.2
     , time                    ^>=1.16
