@@ -19,7 +19,7 @@ Following is a summary of some of the main distributions.
 
 **FreeBSD**: the most popular BSD distribution, recognised by its support for running servers and famously run on [[4]](https://www.freebsd.org/)
 
-**PC-BSD**: touted as "user-friendly", offering an easy install process and simple package installations from self-contained packages. [[5]](https://www.pcbsd.org/)
+**PC-BSD**: touted as "user-friendly", offering an easy install process and simple package installations from self-contained packages. [[5]](https://web.archive.org/web/20150527111410/http://www.pcbsd.org/) (update: archived)
 
 **OpenBSD**: supposedly the most secure operating system, boasting "Only two remote holes in the default install, in a heck of a long time!" [[6]](https://openbsd.org/)
 
