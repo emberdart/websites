@@ -363,7 +363,8 @@ brokenExceptions = [
     [uri|https://github.com/emberdart/fps.git|],
     [uri|https://www.qrzcq.com/call/M0ORI|], -- ???
     [uri|https://creativecommons.org/|], -- 403 because human verification
-    [uri|https://stackoverflow.com/users/1764563/dan-dart|] -- another 403
+    [uri|https://stackoverflow.com/users/1764563/dan-dart|], -- another 403
+    [uri|https://www.reddit.com/r/NixOS/comments/lyuxv5/erasing_root_on_every_boot/|] -- 403s on github actions
     ]
 
 testNotBroken ∷ (URI, Int) → Spec
