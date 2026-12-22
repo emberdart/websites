@@ -3,7 +3,7 @@ title: 'A short story: "I am theirs"'
 date: 2026-12-22T14:43:02Z
 draft: false
 aliases: [ "/2026/12/a-short-story-i-am-theirs" ]
-tags: [i, am, theirs, fiction]
+tags: [i, am, theirs, fiction, story]
 ---
 
 We were always warned.
