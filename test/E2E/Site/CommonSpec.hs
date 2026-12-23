@@ -245,7 +245,7 @@ defaultRetrySettings = RetrySettings {
 getStatuses ∷ Bool -> Manager → RetrySettings -> URI →  IO (URI, Int)
 getStatuses doDelay manager retrySettings url' = ioDef (url', 0) $ do
     -- when doDelay $ do
-    --     delay <- randomRIO (1, 3)
+    --     delay <- getRandomR (1, 3)
     --     printf "Delaying %d seconds to ensure we don't spam %s...\n" delay (show url')
     --     threadDelay (delay * 1_000_000)
     request <- requestFromURI url'

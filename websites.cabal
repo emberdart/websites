@@ -58,7 +58,7 @@ library
     , filepath                ^>=1.5.4
     , frontmatter             ^>=0.1.0.2
     , lens                    ^>=5.3.3
-    , MonadRandom             ^>=0.6.2.1
+    -- , MonadRandom             ^>=0.6.2.1
     , monad-logger            ^>=0.3
     , mtl                     ^>=2.3.1
     , network-uri             ^>=2.6.4.2
