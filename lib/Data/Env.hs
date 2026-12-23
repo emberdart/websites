@@ -81,7 +81,7 @@ prodBlogPersonal = Website {
         "ubuntu",
         "debian"
         ],-}
-    _description = NE.trustedNonEmpty "The blog of Ember Dart. Includes life-changing observations and scientific breakthroughs, as well as interesting content from around the world.",
+    _description = NE.trustedNonEmpty "The blog of Ember Dart. Includes life-changing observations and scientific breakthroughs, as well as interesting content from around the multiverse.",
     _previewImgUrl = [relativeReference|/img/embed.png|],
     _baseUrl = productionUrls ^. urlBlogPersonal,
     _pageUrl = productionUrls ^. urlBlogPersonal,
